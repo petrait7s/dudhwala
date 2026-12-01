@@ -25,3 +25,4 @@ demo/mock-api/runtime/
 # build output of scripts/package-app.sh
 /dudhwala-app.zip
 /dudhwala-public_html.zip
+/dudhwala-update.zip
