@@ -55,7 +55,7 @@ class LaunchTest extends TestCase
     public function test_security_headers_on_admin_and_api(): void
     {
         $r = $this->get('/admin/login');
-        $r->assertHeader('X-Frame-Options', 'DENY')->assertHeader('X-Content-Type-Options', 'nosniff')->assertHeader('Referrer-Policy');
+        $r->assertHeader('X-Frame-Options', 'DENY')->assertHeader('X-Content-Type-Options', 'nosniff')->assertHeader('Referrer-Policy')->assertHeader('Content-Security-Policy', "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'");
         $api = $this->getJson('/api/config');
         $api->assertHeader('X-Content-Type-Options', 'nosniff');
         $this->assertNull($api->headers->get('X-Frame-Options'));

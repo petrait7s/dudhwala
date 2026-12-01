@@ -5,11 +5,11 @@ import { getZone, onZone, setZone } from '../lib/zone';
 import { getBranch, setBranch } from '../lib/branch';
 import { toBn } from './bn';
 import { DELIVERY_ESTIMATE, bulkStatus, deliveryFee, orderingOpen, pickupSlots, zoneEligible, hhmm, dhakaMinutes, DEFAULT_CONFIG, type Config, type Method, type OuterStatus, type Zone } from '../lib/rules';
+import { esc } from '../lib/html';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const both = (f: (l: 'bn' | 'en') => string) => `<span class="bn">${f('bn')}</span><span class="en">${f('en')}</span>`;
 const tk = (p: number) => both((l) => formatTaka(p, l));
-const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
 let cfg: Config = DEFAULT_CONFIG;
 let lines: CartLine[] = [];

@@ -620,4 +620,13 @@ class OrderApiTest extends TestCase
         // a different customer behind the same proxy is not limited
         $this->assertNotSame(429, $this->withHeaders(['X-Forwarded-For' => '203.0.113.99'])->postJson('/api/orders', ['website' => 'x'])->status());
     }
+
+    public function test_forwarded_ip_is_trusted_for_the_api_only_never_for_the_admin(): void
+    {
+        \Illuminate\Support\Facades\Route::get('/api/_ip_probe', fn () => request()->ip());
+        \Illuminate\Support\Facades\Route::get('/admin/_ip_probe', fn () => request()->ip());
+        $h = ['X-Forwarded-For' => '203.0.113.7'];
+        $this->withHeaders($h)->get('/api/_ip_probe')->assertSee('203.0.113.7');
+        $this->withHeaders($h)->get('/admin/_ip_probe')->assertDontSee('203.0.113.7');
+    }
 }

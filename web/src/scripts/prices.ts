@@ -3,6 +3,7 @@ import { addToCart } from '../lib/cart';
 import { formatTaka } from '../lib/money';
 import { getZone, onZone } from '../lib/zone';
 import { zoneEligible, type OuterStatus } from '../lib/rules';
+import { esc } from '../lib/html';
 
 const both = (bn: string, en: string) => `<span class="bn">${bn}</span><span class="en">${en}</span>`;
 
@@ -82,4 +83,3 @@ function openSizes(card: HTMLElement, btn: HTMLElement, sizes: ApiVariant[], pic
   });
   setTimeout(() => { document.addEventListener('click', away, true); document.addEventListener('keydown', key); }, 0);
 }
-const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);

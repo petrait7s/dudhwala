@@ -1,9 +1,9 @@
 import { hasApi, trackOrder } from '../lib/api';
 import { formatTaka, normalizePhone } from '../lib/money';
+import { esc } from '../lib/html';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const both = (bn: string, en: string) => `<span class="bn">${bn}</span><span class="en">${en}</span>`;
-const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
 const FLOW: Record<string, string[]> = {
   HOME_DELIVERY: ['PLACED', 'PREPARING', 'OUT_FOR_DELIVERY', 'DELIVERED'],

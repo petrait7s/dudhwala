@@ -1,11 +1,11 @@
 import { buildSearchIndex, searchIndex, suggestCorrections } from '../lib/search';
+import { esc } from '../lib/html';
 
 interface P { id: string; bn: string; en: string; cbn: string; cen: string }
 const el = document.getElementById('dw-suggest');
 let list: P[] = [];
 try { list = JSON.parse(el?.textContent || '[]'); } catch { /* no data */ }
 const index = buildSearchIndex(list.map((p) => ({ item: p, primary: [p.bn, p.en], secondary: [p.cbn, p.cen] })));
-const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 const lang = () => (document.documentElement.lang === 'en' ? 'en' : 'bn');
 
 function attach(input: HTMLInputElement, mode: 'go' | 'fill') {

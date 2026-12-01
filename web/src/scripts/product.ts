@@ -5,6 +5,8 @@ import { getZone, onZone } from '../lib/zone';
 import { REASON_TEXT, zoneReason, zoneEligible, type OuterStatus } from '../lib/rules';
 import { fillPrices } from './prices';
 import { initGallery } from './gallery';
+import { esc } from '../lib/html';
+
 
 const root = document.querySelector<HTMLElement>('[data-product]')!;
 const $ = <T extends HTMLElement>(s: string) => root.parentElement!.querySelector<T>(s)!;
@@ -84,7 +86,7 @@ getCatalogue().then((cat) => {
   variants.forEach((v) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'chip'; b.dataset.id = String(v.id);
-    b.innerHTML = `<span class="bn">${v.label_bn || '—'}</span><span class="en">${v.label_en || v.label_bn || '—'}</span>`;
+    b.innerHTML = `<span class="bn">${esc(v.label_bn || '')}</span><span class="en">${esc(v.label_en || v.label_bn || '')}</span>`;
     b.addEventListener('click', () => pick(v));
     box.appendChild(b);
   });
