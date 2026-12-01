@@ -192,4 +192,59 @@ class AdminScreensTest extends TestCase
         $c->set('pages.0.slug', 'BAD')->call('save')->assertSet('error', fn ($e) => $e !== null);
         Livewire::test(Admin\AuditLogView::class)->assertSee('setting.changed')->assertSee($admin->name)->set('q', 'nomatchzzz')->assertDontSee('setting.changed');
     }
+
+    public function test_bulk_show_hide_stock_and_category_from_the_products_sheet(): void
+    {
+        $this->as('ADMIN');
+        $a = TestData::variant(5000); $b = TestData::variant(6000); $keep = TestData::variant(7000);
+        $o1 = TestData::outlet('B1'); $o2 = TestData::outlet('B2');
+        $ids = [$a->product_id, $b->product_id];
+        $call = fn (string $act, ?int $outlet = null, ?int $cat = null) => Livewire::test(Admin\Products::class)->call('bulk', $act, $ids, $outlet, $cat)->effects['returns'][0];
+
+        $this->assertSame(['ok' => true, 'n' => 2], $call('hide'));
+        $this->assertFalse($a->product->fresh()->active); $this->assertFalse($b->product->fresh()->active); $this->assertTrue($keep->product->fresh()->active);
+        $this->assertSame(0, $call('hide')['n']); // already hidden: nothing to do
+        $this->assertSame(2, $call('show')['n']);
+
+        $this->assertSame(4, $call('in')['n']); // 2 products x 2 branches
+        $avail = app(\App\Services\InventoryService::class)->availableAt([$a->id, $b->id, $keep->id]);
+        $this->assertGreaterThan(0, $avail[$a->id][$o1->id]); $this->assertGreaterThan(0, $avail[$b->id][$o2->id]);
+        $this->assertSame(0, $avail[$keep->id][$o1->id] ?? 0);
+        $call('out', $o1->id);
+        $avail = app(\App\Services\InventoryService::class)->availableAt([$a->id]);
+        $this->assertSame(0, $avail[$a->id][$o1->id] ?? 0); $this->assertGreaterThan(0, $avail[$a->id][$o2->id]);
+
+        $cat = Category::create(['slug' => 'doi', 'name_bn' => 'দই']);
+        $this->assertSame(2, $call('category', null, $cat->id)['n']);
+        $this->assertSame($cat->id, $a->product->fresh()->category_id);
+        $this->assertFalse($call('nonsense')['ok']);
+        $this->assertTrue(\App\Models\AuditLog::where('action', 'product.hidden')->where('entity_id', $a->product_id)->exists());
+    }
+
+    public function test_manager_cannot_bulk_change_or_upload_photos(): void
+    {
+        $this->as('MANAGER');
+        $v = TestData::variant(5000);
+        $res = Livewire::test(Admin\Products::class)->call('bulk', 'hide', [$v->product_id], null, null)->effects['returns'][0];
+        $this->assertFalse($res['ok']);
+        $this->assertTrue($v->product->fresh()->active);
+        \Illuminate\Support\Facades\Storage::fake('public');
+        $res = Livewire::test(Admin\Products::class)->set('photo', \Illuminate\Http\UploadedFile::fake()->image('a.jpg', 400, 400))->call('savePhoto', $v->product_id)->effects['returns'][0];
+        $this->assertFalse($res['ok']);
+        $this->assertNull($v->product->fresh()->image_path);
+    }
+
+    public function test_photo_upload_from_the_products_sheet(): void
+    {
+        $this->as('ADMIN');
+        \Illuminate\Support\Facades\Storage::fake('public');
+        $v = TestData::variant(5000);
+        $res = Livewire::test(Admin\Products::class)->set('photo', \Illuminate\Http\UploadedFile::fake()->image('a.jpg', 1600, 900))->call('savePhoto', $v->product_id)->effects['returns'][0];
+        $this->assertTrue($res['ok']);
+        $p = $v->product->fresh();
+        $this->assertNotNull($p->image_path);
+        $this->assertStringContainsString($p->image_path, $res['img']);
+        \Illuminate\Support\Facades\Storage::disk('public')->assertExists($p->image_path);
+        $this->get('/admin/products')->assertOk()->assertSee(__('admin.bulk_show'))->assertSee(__('admin.f_noimg'));
+    }
 }

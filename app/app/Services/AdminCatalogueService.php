@@ -200,6 +200,47 @@ class AdminCatalogueService
         return ['n' => $n, 'created' => $created];
     }
 
+    public const BULK_ACTIONS = ['show', 'hide', 'in', 'out', 'category'];
+
+    /**
+     * One action on many products at once (from the products sheet): show or hide on the site, in or out of stock
+     * (at one branch, or every active branch when $outletId is null), or move to another category. All or nothing.
+     * Sizes that do not track stock are left alone by in/out. Each change is audited by the single-purpose method it calls.
+     * @param int[] $productIds
+     * @return array{n:int} number of changes made
+     */
+    public function bulkProducts(User $by, string $action, array $productIds, ?int $outletId = null, ?int $categoryId = null): array
+    {
+        $this->admin($by);
+        if (! in_array($action, self::BULK_ACTIONS, true)) throw new ShopException('VALIDATION_FAILED', 'Unknown action');
+        $ids = array_values(array_unique(array_map('intval', $productIds)));
+        if (! $ids) return ['n' => 0];
+        if (count($ids) > 500) throw new ShopException('VALIDATION_FAILED', 'Too many products at once');
+        $outlets = $outletId ? [Outlet::findOrFail($outletId)->id] : Outlet::where('status', 'ACTIVE')->pluck('id')->all();
+        $category = $action === 'category' ? Category::findOrFail((int) $categoryId) : null;
+        $n = 0;
+        DB::transaction(function () use ($by, $action, $ids, $outlets, $category, &$n) {
+            foreach (Product::with('variants')->whereIn('id', $ids)->get() as $p) {
+                if ($action === 'show' || $action === 'hide') {
+                    if ((bool) $p->active !== ($action === 'show')) { $this->setActive($by, $p, $action === 'show'); $n++; }
+                } elseif ($action === 'category') {
+                    if ($p->category_id !== $category->id) {
+                        $before = $p->category_id;
+                        $p->update(['category_id' => $category->id]);
+                        $this->audit->log('product.updated', 'product', $p->id, ['category_id' => $before], ['category_id' => $category->id], $by);
+                        $n++;
+                    }
+                } else {
+                    foreach ($p->variants as $v) {
+                        if (! $v->track_stock) continue;
+                        foreach ($outlets as $o) { $this->setAvailability($by, $o, $v, $action === 'in'); $n++; }
+                    }
+                }
+            }
+        });
+        return ['n' => $n];
+    }
+
     /* ───────── categories ───────── */
 
     public function saveCategory(User $by, ?Category $c, array $in): Category

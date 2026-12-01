@@ -64,5 +64,11 @@ return [
     'sheet_in' => 'In stock', 'sheet_out' => 'Out', 'sheet_show' => 'Shown on site', 'sheet_size_bn' => 'Size (Bangla)', 'sheet_size_en' => 'Size (English)',
     'sheet_no_sizes' => 'No sizes yet. Open the product to add one.',
     'sheet_tip' => 'Press Edit to unlock every cell. Enter moves down a column, Tab moves across. Yellow cells are changed. Only in stock or out is shown, never a number.',
+    'bulk_selected' => ':n products selected', 'bulk_show' => 'Show on site', 'bulk_hide' => 'Hide from site', 'bulk_in' => 'In stock', 'bulk_out' => 'Out of stock',
+    'bulk_all_outlets' => 'All branches', 'bulk_move' => 'Move', 'bulk_pick_cat' => 'Move to category…', 'bulk_clear' => 'Clear selection', 'bulk_done' => ':n changes saved', 'bulk_none' => 'Nothing needed changing',
+    'select_all' => 'Select all shown', 'f_all' => 'All', 'f_noimg' => 'No photo', 'f_unpriced' => 'No price', 'f_out' => 'Out of stock', 'f_hidden' => 'Hidden',
+    'photo_add' => 'Add photo', 'photo_change' => 'Change photo', 'photo_drop' => 'Drag a photo here, or tap to choose', 'photo_big' => 'Photo is larger than 8 MB', 'photo_fail' => 'Upload failed, try again', 'uploading' => 'Uploading',
+    'photo_types' => 'JPG, PNG or WebP, up to 8 MB',
+    'sheet_shown' => 'Shown', 'sheet_hidden' => 'Hidden', 'sheet_photo' => 'Photo',
     'sheet_pc' => 'Per pc', 'sheet_kg' => 'Per kg', 'sheet_size' => 'Size', 'sheet_remove' => 'Remove',
 ];

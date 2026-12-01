@@ -57,5 +57,9 @@
   "Row :n: visible must be yes or no": "সারি :n: visible হবে yes অথবা no",
   "Row :n: outer_sylhet must be one of :list": "সারি :n: outer_sylhet হতে হবে :list এর একটি",
   "Row :n: :c must be a whole number": "সারি :n: :c পূর্ণসংখ্যা হতে হবে",
-  "Row :n: stock is not counted for this item (leave :c empty)": "সারি :n: এই পণ্যের স্টক গোনা হয় না (:c ফাঁকা রাখুন)"
+  "Row :n: stock is not counted for this item (leave :c empty)": "সারি :n: এই পণ্যের স্টক গোনা হয় না (:c ফাঁকা রাখুন)",
+  "Unknown action": "অজানা কাজ",
+  "Too many products at once": "একসাথে অনেক বেশি পণ্য",
+  "A product, branch or category no longer exists. Reload the page.": "কোনো পণ্য, শাখা বা ক্যাটাগরি আর নেই। পেজটি আবার লোড করুন।",
+  "No file": "কোনো ফাইল নেই"
 }

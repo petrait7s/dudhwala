@@ -64,5 +64,11 @@ return [
     'sheet_in' => 'আছে', 'sheet_out' => 'নেই', 'sheet_show' => 'সাইটে দেখাবে', 'sheet_size_bn' => 'সাইজ (বাংলা)', 'sheet_size_en' => 'সাইজ (English)',
     'sheet_no_sizes' => 'এখনও কোনো সাইজ নেই। পণ্যটি খুলে যোগ করুন।',
     'sheet_tip' => 'সম্পাদনা চাপলে সব ঘর একসাথে খুলে যায়। Enter চাপলে নিচের ঘরে, Tab চাপলে পাশের ঘরে যাবে। হলুদ ঘরগুলো বদলানো হয়েছে। কোথাও সংখ্যা দেখানো হয় না, শুধু আছে বা নেই।',
+    'bulk_selected' => ':nটি পণ্য বাছাই করা', 'bulk_show' => 'সাইটে দেখান', 'bulk_hide' => 'সাইট থেকে লুকান', 'bulk_in' => 'স্টকে আছে', 'bulk_out' => 'স্টকে নেই',
+    'bulk_all_outlets' => 'সব শাখা', 'bulk_move' => 'সরান', 'bulk_pick_cat' => 'ক্যাটাগরিতে সরান…', 'bulk_clear' => 'বাছাই বাতিল', 'bulk_done' => ':nটি পরিবর্তন সেভ হয়েছে', 'bulk_none' => 'কিছুই বদলাতে হয়নি',
+    'select_all' => 'দেখানো সব বাছুন', 'f_all' => 'সব', 'f_noimg' => 'ছবি নেই', 'f_unpriced' => 'দাম নেই', 'f_out' => 'স্টক শেষ', 'f_hidden' => 'লুকানো',
+    'photo_add' => 'ছবি যোগ করুন', 'photo_change' => 'ছবি বদলান', 'photo_drop' => 'ছবি এখানে টেনে আনুন, বা চাপ দিয়ে বাছুন', 'photo_big' => 'ছবি ৮ MB-এর বেশি বড়', 'photo_fail' => 'ছবি আপলোড হয়নি, আবার চেষ্টা করুন', 'uploading' => 'আপলোড হচ্ছে',
+    'photo_types' => 'JPG, PNG বা WebP, ৮ MB পর্যন্ত',
+    'sheet_shown' => 'দেখানো', 'sheet_hidden' => 'লুকানো', 'sheet_photo' => 'ছবি',
     'sheet_pc' => 'পিস', 'sheet_kg' => 'কেজি', 'sheet_size' => 'সাইজ', 'sheet_remove' => 'সরান',
 ];

@@ -24,19 +24,54 @@
   </form>
 
   @if($product)
+  <style>
+  .pz{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:1.2rem;align-items:start}
+  .drop{position:relative;display:grid;place-items:center;text-align:center;gap:.3rem;border:2px dashed var(--brand2);border-radius:14px;background:var(--cell);color:var(--teal);padding:1.2rem;min-height:150px;font-weight:700;cursor:pointer;transition:background .15s,border-color .15s}
+  .drop:hover,.drop:focus-within{background:#fff;border-color:var(--teal)}
+  .drop input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;width:100%;height:100%}
+  .drop small{font-weight:500;color:var(--muted)}
+  .drop svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .mainph{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;border:1px solid var(--line);display:block;background:#fff}
+  .noph{width:100%;aspect-ratio:1;border-radius:14px;border:1px dashed var(--line);display:grid;place-items:center;color:var(--muted);background:var(--cell);font-weight:600}
+  .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.7rem;margin-top:.4rem}
+  .gal figure{margin:0;position:relative}
+  .gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block;border:1px solid var(--line)}
+  .gal .rm{position:absolute;top:6px;right:6px;background:rgba(15,20,66,.82);color:#fff;border:0;border-radius:99px;font:inherit;font-size:.74rem;font-weight:700;padding:.15rem .6rem;cursor:pointer}
+  .gal .drop{min-height:0;aspect-ratio:1;padding:.6rem;font-size:.82rem}
+  .upl{color:var(--teal);font-weight:700;font-size:.85rem}
+  @media (max-width:640px){.pz{grid-template-columns:1fr}}
+  </style>
   <div class="card">
     <h3>{{ __('admin.photo') }}</h3>
-    <div class="row">
-      @if($product->image_path)<img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($product->image_path) }}?v={{ $product->image_version }}" alt="" style="width:120px;height:120px;object-fit:cover;border-radius:10px">@endif
-      @if($canManage)<label>{{ __('admin.upload') }}<input type="file" wire:model="photo" accept="image/jpeg,image/png,image/webp"></label>@endif
-    </div>
-    <h4>{{ __('admin.gallery') }}</h4>
-    <div class="row">
-      @foreach($gallery as $g)
-        <div><img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($g->path) }}" alt="" style="width:90px;height:90px;object-fit:cover;border-radius:8px;display:block">
-          @if($canManage)<button class="btn alt" style="margin-top:.2rem;padding:.15rem .6rem" wire:click="removeExtra({{ $g->id }})" wire:confirm="?">{{ __('admin.remove') }}</button>@endif</div>
-      @endforeach
-      @if($canManage && $gallery->count() < 5)<label>{{ __('admin.gallery_add') }}<input type="file" wire:model="extra" accept="image/jpeg,image/png,image/webp"></label>@endif
+    <div class="pz">
+      <div>
+        @if($product->image_path)<img class="mainph" src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($product->image_path) }}?v={{ $product->image_version }}" alt="{{ $product->name_bn }}">
+        @else<div class="noph">{{ __('admin.f_noimg') }}</div>@endif
+      </div>
+      <div>
+        @if($canManage)
+        <label class="drop">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg>
+          <span>{{ $product->image_path ? __('admin.photo_change') : __('admin.photo_add') }}</span>
+          <small>{{ __('admin.photo_drop') }}<br>{{ __('admin.photo_types') }}</small>
+          <input type="file" wire:model="photo" accept="image/jpeg,image/png,image/webp" aria-label="{{ __('admin.upload') }}">
+        </label>
+        <p class="upl" wire:loading wire:target="photo">{{ __('admin.uploading') }}</p>
+        @endif
+
+        <h4>{{ __('admin.gallery') }} <small class="muted">({{ $gallery->count() }}/5)</small></h4>
+        <div class="gal">
+          @foreach($gallery as $g)
+            <figure><img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($g->path) }}" alt="">
+              @if($canManage)<button type="button" class="rm" wire:click="removeExtra({{ $g->id }})" wire:confirm="{{ __('admin.remove') }}?">{{ __('admin.remove') }}</button>@endif</figure>
+          @endforeach
+          @if($canManage && $gallery->count() < 5)
+            <label class="drop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>{{ __('admin.gallery_add') }}</span>
+              <input type="file" wire:model="extra" accept="image/jpeg,image/png,image/webp" aria-label="{{ __('admin.gallery_add') }}"></label>
+          @endif
+        </div>
+        <p class="upl" wire:loading wire:target="extra">{{ __('admin.uploading') }}</p>
+      </div>
     </div>
   </div>
 
@@ -53,7 +88,7 @@
           <label style="align-self:end"><input type="checkbox" wire:model="variants.{{ $id }}.track_stock" style="width:auto" @disabled(! $canManage)> {{ __('admin.track_stock') }}</label>
         </div>
         @if($v['price'] === '')<span class="pill warn">{{ __('admin.unpriced') }}</span>@endif
-        @if($canManage)<div class="row" style="margin-top:.4rem"><button class="btn" wire:click="saveVariant({{ $id }})">{{ __('admin.save') }}</button><button class="btn alt" wire:click="deleteVariant({{ $id }})" wire:confirm="?">{{ __('admin.delete') }}</button></div>@endif
+        @if($canManage)<div class="row" style="margin-top:.4rem"><button class="btn" wire:click="saveVariant({{ $id }})">{{ __('admin.save') }}</button><button class="btn alt" wire:click="deleteVariant({{ $id }})" wire:confirm="{{ __('admin.delete') }}?">{{ __('admin.delete') }}</button></div>@endif
 
         @if($v['track_stock'])
         <div style="margin-top:.5rem"><strong>{{ __('admin.stock') }}</strong>
