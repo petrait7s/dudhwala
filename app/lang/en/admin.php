@@ -69,6 +69,7 @@ return [
     'select_all' => 'Select all shown', 'f_all' => 'All', 'f_noimg' => 'No photo', 'f_unpriced' => 'No price', 'f_out' => 'Out of stock', 'f_hidden' => 'Hidden',
     'photo_add' => 'Add photo', 'photo_change' => 'Change photo', 'photo_drop' => 'Drag a photo here, or tap to choose', 'photo_big' => 'Photo is larger than 8 MB', 'photo_fail' => 'Upload failed, try again', 'uploading' => 'Uploading',
     'photo_types' => 'JPG, PNG or WebP, up to 8 MB',
+    'on' => 'On', 'off' => 'Off',
     'sheet_shown' => 'Shown', 'sheet_hidden' => 'Hidden', 'sheet_photo' => 'Photo',
     'sheet_pc' => 'Per pc', 'sheet_kg' => 'Per kg', 'sheet_size' => 'Size', 'sheet_remove' => 'Remove',
 ];

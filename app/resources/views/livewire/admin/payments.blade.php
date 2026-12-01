@@ -31,7 +31,7 @@
       <p class="muted" style="margin:0 0 .6rem">{{ __('admin.pay_check', ['amount' => $tk($p->amount_poisha)]) }}</p>
       @if($canManage)
         <div class="row">
-          <button class="btn" wire:click="verify({{ $p->id }})" wire:loading.attr="disabled">✓ {{ __('admin.pay_match') }}</button>
+          <button class="btn" wire:click="verify({{ $p->id }})" wire:loading.attr="disabled">{{ __('admin.pay_match') }}</button>
           <button class="btn alt" wire:click="$set('rejecting', {{ $p->id }})">✗ {{ __('admin.pay_nomatch') }}</button>
         </div>
         @if($rejecting === $p->id)

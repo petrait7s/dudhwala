@@ -13,8 +13,8 @@ const FLOW: Record<string, string[]> = {
 const LABEL: Record<string, [string, string]> = {
   PLACED: ['অর্ডার নেওয়া হয়েছে', 'Order received'], PREPARING: ['প্রস্তুত করা হচ্ছে', 'Being prepared'],
   OUT_FOR_DELIVERY: ['ডেলিভারির পথে', 'Out for delivery'], DELIVERED: ['ডেলিভারি সম্পন্ন', 'Delivered'],
-  PICKUP_REQUESTED: ['পিকআপের অনুরোধ নেওয়া হয়েছে — এখনো নিশ্চিত নয়', 'Pickup requested — not confirmed yet'],
-  READY_FOR_PICKUP: ['পিকআপ নিশ্চিত — অর্ডার প্রস্তুত', 'Pickup confirmed — order ready'], PICKED_UP: ['পিকআপ সম্পন্ন', 'Picked up'],
+  PICKUP_REQUESTED: ['পিকআপের অনুরোধ নেওয়া হয়েছে, এখনো নিশ্চিত নয়', 'Pickup requested, not confirmed yet'],
+  READY_FOR_PICKUP: ['পিকআপ নিশ্চিত, অর্ডার প্রস্তুত', 'Pickup confirmed, order ready'], PICKED_UP: ['পিকআপ সম্পন্ন', 'Picked up'],
   READY_FOR_COLLECTION: ['সংগ্রহের জন্য প্রস্তুত', 'Ready for collection'], COLLECTED: ['সংগ্রহ সম্পন্ন', 'Collected'],
   CANCELLED: ['বাতিল করা হয়েছে', 'Cancelled'],
 };

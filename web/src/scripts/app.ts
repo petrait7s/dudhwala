@@ -59,7 +59,7 @@ observeReveal();
 (window as any).dwFly = (from: HTMLElement) => {
   if (!from.dataset.tick) { // the button turns into a tick for a moment
     from.dataset.tick = '1'; const html = from.innerHTML; const w = from.offsetWidth;
-    from.style.minWidth = w + 'px'; from.classList.add('ticked'); from.textContent = '✓';
+    from.style.minWidth = w + 'px'; from.classList.add('ticked'); from.innerHTML = '<span class="bn">যোগ হয়েছে</span><span class="en">Added</span>';
     setTimeout(() => { from.innerHTML = html; from.classList.remove('ticked'); from.style.minWidth = ''; delete from.dataset.tick; }, 1000);
   }
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('animate' in Element.prototype)) return;

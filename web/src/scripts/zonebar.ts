@@ -18,10 +18,10 @@ if (bar) {
     const now = new Date();
     if (orderingOpen(now, hours)) {
       const t = hhmm(hours.close_minute);
-      chip.className = 'zchip open'; chip.innerHTML = both(`অর্ডার নেওয়া হচ্ছে · ${toBn(t)} পর্যন্ত`, `Taking orders · until ${t}`);
+      chip.className = 'zchip open'; chip.innerHTML = both(`${toBn(t)} পর্যন্ত অর্ডার নেওয়া হচ্ছে`, `Taking orders until ${t}`);
     } else {
       const t = hhmm(hours.open_minute); const tomorrow = dhakaMinutes(now) >= hours.open_minute;
-      chip.className = 'zchip closed'; chip.innerHTML = both(`অর্ডার এখন বন্ধ · আবার খুলবে ${tomorrow ? 'আগামীকাল ' : ''}${toBn(t)}`, `Orders closed · reopens ${tomorrow ? 'tomorrow ' : ''}${t}`);
+      chip.className = 'zchip closed'; chip.innerHTML = both(`অর্ডার এখন বন্ধ, আবার খুলবে ${tomorrow ? 'আগামীকাল ' : ''}${toBn(t)}`, `Orders closed, reopens ${tomorrow ? 'tomorrow ' : ''}${t}`);
     }
 
     const blocked = z === 'OUTER_CITY' ? readCart().filter((l) => !zoneEligible(l.category, l.outer as OuterStatus, 'OUTER_CITY' as Zone)).length : 0;

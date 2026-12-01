@@ -59,7 +59,7 @@ if (box) getConfig().then((c) => {
     if (brand) li.appendChild(shopfront(o));
     const head = document.createElement('div'); head.className = 'bh';
     head.append(span('bn', o.name_bn), span('en', o.name_en || o.name_bn));
-    if (select) { const tick = document.createElement('i'); tick.className = 'tick'; tick.textContent = '✓'; head.appendChild(tick); }
+    if (select) { const tick = document.createElement('i'); tick.className = 'tick'; tick.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'; head.appendChild(tick); }
     li.appendChild(head);
     if (o.address_line) row(li, o.address_line, o.address_line);
     if (o.phone) { const d = document.createElement('div'); d.className = 'muted'; const a = document.createElement('a'); a.href = `tel:${o.phone}`; a.textContent = o.phone; d.appendChild(a); li.appendChild(d); }

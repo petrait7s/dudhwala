@@ -380,7 +380,7 @@ footer.ft .fbody{background:var(--dw-bar-2);padding:1.4rem 0 1.8rem;color:var(--
 .branches{list-style:none;margin:.6rem 0 0;padding:0;display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 .branch{position:relative;padding:.8rem 1rem;border-radius:var(--dw-r-lg);background:var(--dw-surface);border:2px solid var(--dw-line);display:grid;gap:.15rem}
 .branch .bh{font-weight:700;display:flex;align-items:center;gap:.5rem}
-.branch .tick{margin-left:auto;display:none;width:24px;height:24px;border-radius:50%;background:var(--dw-brand-600);color:#fff;font-style:normal;font-size:.8rem;place-items:center}
+.branch .tick{margin-left:auto;display:none;width:24px;height:24px;border-radius:50%;background:var(--dw-brand-600);color:#fff;font-style:normal;font-size:.8rem;place-items:center}.branch .tick svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 [data-select] .branch{cursor:pointer}
 [data-select] .branch.on{border-color:var(--dw-brand-600);background:var(--dw-brand-50)}
 [data-select] .branch.on .tick{display:grid}
@@ -640,7 +640,7 @@ button,.btn,.pill,.seg,.tabs a,.zb-act,.zb-about{-webkit-user-select:none;user-s
   /* round "+" instead of a wide button */
   .pc .add{position:absolute;right:.4rem;top:calc(128px - 44px);margin:0;width:34px;height:36px;min-height:0;padding:0;border-radius:50%;font-size:0;display:grid;place-items:center;box-shadow:0 6px 14px rgba(43,47,158,.4);border-width:0}
   .pc .add::after{content:'+';font-size:1.45rem;line-height:1;font-weight:500}
-  .pc .add.ticked::after{content:'✓';font-size:1.05rem}
+  .pc .add.ticked::after{content:'';width:13px;height:7px;border-left:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:translateY(-2px) rotate(-45deg)}
   .pc .add[hidden]{display:none}
 
   /* compact vertical list: search, category or sort active */
@@ -877,4 +877,25 @@ footer.ft .fbody{padding-top:.6rem}
   .sizepick.sheet .sp-t{display:flex;gap:.4rem;flex-wrap:wrap;font-size:.85rem}
   .sizepick.sheet .sp-t .bn,.sizepick.sheet .sp-t .en{color:var(--dw-brand-700)}
   .sizepick.sheet .sp-o{min-height:50px;font-size:1rem}
+}
+
+/* ───── phone polish: less crowding, products sooner, readable tab labels ───── */
+@media (max-width:859px){
+  /* track and cart live in the bottom tab bar on phones */
+  .top .tool[href="/track"]{display:none}
+  /* hero: shorter so the first products show on the first screen */
+  .heroband{padding:1.1rem 0 92px}
+  .heroband h1{font-size:clamp(1.6rem,7vw,2rem);margin-top:.6rem}
+  .heroband p.lead{font-size:1rem;margin-top:.7rem}
+  .hero-cta{margin-top:1rem}
+  .hero-trust{display:none}
+  .msplash.up{--mh:max(88px,20vw)}
+  .msplash.up .milkrow{width:62%;right:-3%}
+  .tabs a{font-size:.75rem;white-space:nowrap}
+  /* search and sort on one line */
+  .tools2{flex-wrap:nowrap;gap:.5rem}
+  .tools2 #q{flex:1;min-width:0;max-width:none!important}
+  .tools2 select{min-width:0;width:auto;max-width:42%;flex:none}
+  .sh-nav{width:40px;height:40px;margin-top:-20px}
+  .sh-nav svg{width:18px;height:18px}
 }

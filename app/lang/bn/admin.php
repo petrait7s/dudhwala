@@ -69,6 +69,7 @@ return [
     'select_all' => 'দেখানো সব বাছুন', 'f_all' => 'সব', 'f_noimg' => 'ছবি নেই', 'f_unpriced' => 'দাম নেই', 'f_out' => 'স্টক শেষ', 'f_hidden' => 'লুকানো',
     'photo_add' => 'ছবি যোগ করুন', 'photo_change' => 'ছবি বদলান', 'photo_drop' => 'ছবি এখানে টেনে আনুন, বা চাপ দিয়ে বাছুন', 'photo_big' => 'ছবি ৮ MB-এর বেশি বড়', 'photo_fail' => 'ছবি আপলোড হয়নি, আবার চেষ্টা করুন', 'uploading' => 'আপলোড হচ্ছে',
     'photo_types' => 'JPG, PNG বা WebP, ৮ MB পর্যন্ত',
+    'on' => 'চালু', 'off' => 'বন্ধ',
     'sheet_shown' => 'দেখানো', 'sheet_hidden' => 'লুকানো', 'sheet_photo' => 'ছবি',
     'sheet_pc' => 'পিস', 'sheet_kg' => 'কেজি', 'sheet_size' => 'সাইজ', 'sheet_remove' => 'সরান',
 ];

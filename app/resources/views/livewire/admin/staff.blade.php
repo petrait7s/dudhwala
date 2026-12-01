@@ -7,7 +7,7 @@
     @foreach($staff as $u)
       <tr><td>{{ $u->name }}</td><td>{{ $u->email }}</td><td><span class="pill">{{ __('admin.roles.'.$u->role) }}</span></td>
         <td><span class="pill {{ $u->isActive() ? 'ok' : 'bad' }}">{{ $u->isActive() ? __('admin.st.ACTIVE') : __('admin.suspended') }}</span></td>
-        <td>{{ $u->mfa_enabled ? '✓' : '—' }}</td>
+        <td>@if($u->mfa_enabled)<span class="pill ok">{{ __('admin.on') }}</span>@else<span class="pill warn">{{ __('admin.off') }}</span>@endif</td>
         <td class="row">
           @if($u->id !== auth()->id())<button class="btn alt" wire:click="toggle({{ $u->id }})">{{ $u->isActive() ? __('admin.suspend') : __('admin.activate') }}</button>@endif
           <button class="btn alt" wire:click="resetPassword({{ $u->id }})" wire:confirm="?">{{ __('admin.reset_password') }}</button>

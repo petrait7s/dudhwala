@@ -101,7 +101,7 @@ function render() {
 
   const sub = lines.reduce((s, l) => s + l.unitPoisha * l.quantity, 0);
   const fee = deliveryFee(m, m === 'HOME_DELIVERY' ? z : null, cfg.fees);
-  $('sub').innerHTML = tk(sub); $('fee').innerHTML = m === 'HOME_DELIVERY' && !z ? '—' : tk(fee); $('tot').innerHTML = tk(sub + fee);
+  $('sub').innerHTML = tk(sub); $('fee').innerHTML = m === 'HOME_DELIVERY' && !z ? both((l) => (l === 'bn' ? 'এলাকা বাছুন' : 'Choose area')) : tk(fee); $('tot').innerHTML = tk(sub + fee);
   if (!busy) $('go').innerHTML = both((l) => (l === 'bn' ? 'অর্ডার কনফার্ম' : 'Confirm order') + ' · ' + formatTaka(sub + fee, l));
 
   const open = orderingOpen(new Date(), cfg.hours);
@@ -155,7 +155,7 @@ function fillOutlets() {
   const o = $<HTMLSelectElement>('outlet');
   const keep = o.value;
   const outs = cfg.outlets;
-  o.innerHTML = outs.length ? outs.map((x) => `<option value="${x.id}">${esc(x.name_bn)}${x.name_en ? ' / ' + esc(x.name_en) : ''}</option>`).join('') : '<option value="">—</option>';
+  o.innerHTML = outs.length ? outs.map((x) => `<option value="${x.id}">${esc(x.name_bn)}${x.name_en ? ' / ' + esc(x.name_en) : ''}</option>`).join('') : '<option value="">কোনো শাখা নেই / No branch</option>';
   const def = outs.find((x) => x.is_collection) ?? outs[0];
   const saved = getBranch(); // the branch picked on the showroom page
   o.value = keep && outs.some((x) => String(x.id) === keep) ? keep : outs.some((x) => String(x.id) === saved) ? saved : String(def?.id ?? '');
@@ -210,7 +210,7 @@ $('lines').addEventListener('click', (e) => {
 onZone(() => { $<HTMLSelectElement>('zone').value = getZone(); render(); });
 $('payhow').addEventListener('click', (e) => {
   const b = (e.target as HTMLElement).closest<HTMLElement>('[data-copy]'); if (!b) return;
-  navigator.clipboard?.writeText(b.dataset.copy!).then(() => { const t = b.innerHTML; b.textContent = '✓'; setTimeout(() => (b.innerHTML = t), 1200); }).catch(() => {});
+  navigator.clipboard?.writeText(b.dataset.copy!).then(() => { const t = b.innerHTML; b.innerHTML = both((l) => (l === 'bn' ? 'কপি হয়েছে' : 'Copied')); setTimeout(() => (b.innerHTML = t), 1200); }).catch(() => {});
 });
 $('toin').addEventListener('click', () => setZone('IN_CITY'));
 $('rmbad').addEventListener('click', () => {
